@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Ekoa Pool – Robot Laveur de Piscine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Boutique officielle Ekoa Pool : robots laveurs de piscine professionnels. Livraison rapide et paiement sécurisé." />
+<style>
+:root{
+  --primary:#0077b6;
+  --primary-dark:#023e8a;
+  --accent:#00b4d8;
+  --bg:#f5f8fb;
+  --text:#1f2933;
+  --muted:#6b7280;
+  --danger:#e11d48;
+  --radius:14px;
+  --shadow:0 14px 30px rgba(15,23,42,0.16);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Simple utility */
+.container{max-width:1100px;margin:0 auto;padding:1rem 1.25rem}
+
+/* Header / nav */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(245,248,251,0.9);
+  backdrop-filter: blur(10px);border-bottom:1px solid rgba(148,163,184,0.18);
+}
+.nav{max-width:1100px;margin:0 auto;padding:0.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:0.6rem;font-weight:700;font-size:1.05rem}
+.logo-icon{width:36px;height:36px;border-radius:999px;background:radial-gradient(circle at 30% 25%, #caf0f8,#0077b6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.95rem}
+.nav-links{display:flex;gap:1.2rem;font-size:0.95rem}
+.nav-links a{position:relative;padding-bottom:2px}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--primary);transition:width 0.22s}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:0.75rem}
+.btn{border:none;border-radius:999px;padding:0.55rem 1.2rem;font-size:0.95rem;font-weight:600;cursor:pointer;transition:transform 0.12s,box-shadow 0.12s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 10px 25px rgba(15,118,178,0.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,118,178,0.28)}
+.btn-outline{background:transparent;border:1px solid rgba(148,163,184,0.6);color:var(--text)}
+.btn-outline:hover{background:var(--glass)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center;margin-top:1.8rem}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;padding:0.25rem 0.75rem;border-radius:999px;background:rgba(59,130,246,0.06);color:var(--primary);font-size:0.85rem;margin-bottom:0.75rem}
+.hero-title{font-size:clamp(2rem,3vw,2.4rem);margin-bottom:0.8rem;font-weight:800}
+.hero-subtitle{color:var(--muted);margin-bottom:1.2rem}
+.hero-cta{display:flex;gap:0.7rem;margin-bottom:1rem}
+
+/* Hero card with product visual */
+.hero-card{
+  background: linear-gradient(180deg, rgba(10,40,80,0.9), rgba(3,4,94,0.95));
+  border-radius:22px;padding:1.2rem;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 120%, rgba(255,255,255,0.06), transparent);mix-blend-mode:screen;opacity:0.9}
+.hero-product{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;align-items:center}
+.hero-robot{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,#e0fbfc,#48cae4,#03045e);padding:0.6rem;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(15,23,42,0.6);position:relative;overflow:hidden}
+.hero-robot-img{width:100%;height:100%;object-fit:cover;border-radius:12px;transform:translateY(0);animation:float 6s ease-in-out infinite;box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* subtle lens shimmer */
+.hero-robot-img::after{content:"";position:absolute;inset:0;background:linear-gradient(45deg, rgba(255,255,255,0.03), transparent);pointer-events:none}
+
+/* Product info */
+.hero-price{font-size:1.4rem;font-weight:800}
+.hero-badges{display:flex;gap:0.35rem;flex-wrap:wrap}
+.hero-badge-item{padding:0.25rem 0.5rem;border-radius:999px;background:rgba(0,0,0,0.18);font-size:0.75rem}
+
+/* Product grid */
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.6rem}
+.product-card{background:white;border-radius:16px;box-shadow:0 10px 26px rgba(15,23,42,0.08);overflow:hidden;display:flex;flex-direction:column;transition:transform 0.18s,box-shadow 0.18s}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(15,23,42,0.12)}
+.product-media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#caf0f8,#03045e);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s;display:block}
+.product-card:hover .product-media img{transform:scale(1.05)}
+.product-tag{position:absolute;top:0.7rem;left:0.7rem;background:rgba(15,23,42,0.8);color:white;font-size:0.75rem;padding:0.25rem 0.5rem;border-radius:999px}
+.product-body{padding:1rem;flex:1;display:flex;flex-direction:column;gap:0.45rem}
+.product-title{font-size:1rem;font-weight:700}
+.product-desc{font-size:0.9rem;color:var(--muted)}
+.product-meta{display:flex;justify-content:space-between;align-items:center;margin-top:0.25rem}
+.product-price{font-weight:800;font-size:1rem}
+.product-actions{padding:0.75rem 1rem 1rem;display:flex;gap:0.5rem}
+.btn-small{padding:0.45rem 0.9rem;font-size:0.85rem;border-radius:999px;border:none;cursor:pointer;font-weight:700}
+.btn-secondary{background:rgba(15,23,42,0.04)}
+
+/* Reviews / Grid */
+.reviews{display:grid;grid-template-columns:2fr 1.2fr;gap:1.2rem;margin-top:1.6rem}
+.review-card{background:white;border-radius:14px;padding:1rem;box-shadow:0 8px 20px rgba(15,23,42,0.07)}
+.note-global{background:white;border-radius:14px;padding:1.1rem;box-shadow:0 8px 20px rgba(15,23,42,0.07);font-size:0.9rem}
+
+/* Footer */
+footer{border-top:1px solid rgba(148,163,184,0.3);background:white;margin-top:2rem}
+.footer-inner{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:1.2rem;font-size:0.82rem}
+.footer-title{font-weight:700;margin-bottom:0.4rem}
+.footer-bottom{max-width:1100px;margin:0 auto;padding:0 1.25rem 1.2rem;font-size:0.78rem;display:flex;justify-content:space-between;color:var(--muted);align-items:center}
+
+/* founders small strip */
+.founders{font-size:0.85rem;color:var(--muted);margin-top:0.6rem}
+
+/* Animations for entry */
+.fade-in{animation:fadeInUp 0.7s ease both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reviews{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .products{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav container">
+    <div class="logo" aria-label="Ekoa Pool logo">
+      <div class="logo-icon">EK</div>
+      <div>Ekoa Pool</div>
+    </div>
+    <div class="nav-links" role="navigation" aria-label="menu">
+      <a href="#boutique">Boutique</a>
+      <a href="#avantages">Avantages</a>
+      <a href="#commande">Commander</a>
+      <a href="team.html">Équipe</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Devis gratuit</button>
+      <div class="cart-badge">
+        <button class="btn btn-primary" id="cartButton">Panier</button>
+        <div class="cart-count" id="cartCount">0</div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container" id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge">🏊‍♂️ Nouveau • Robot laveur de piscine</div>
+      <h1 class="hero-title">Votre piscine impeccable, sans effort.</h1>
+      <p class="hero-subtitle">
+        Ekoa Pool aspire, brosse et filtre votre bassin automatiquement. Gagnez du temps, économisez de l’eau
+        et profitez d’une eau cristalline tout l’été.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="document.getElementById('boutique').scrollIntoView({behavior:'smooth'})">Voir les modèles</button>
+        <button class="btn btn-outline" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Commander en ligne</button>
+      </div>
+      <div style="color:var(--muted);margin-top:0.6rem;font-size:0.95rem">
+        <span style="font-weight:700;color:var(--text)">Livraison 48–72h</span> en France métropolitaine •
+        <span style="font-weight:700;color:var(--text)">14 jours</span> de rétractation • <span style="font-weight:700;color:var(--text)">Paiement sécurisé</span>
+      </div>
+    </div>
+
+    <div class="hero-card fade-in" aria-hidden="false">
+      <div style="display:grid;grid-template-rows:auto 1fr;gap:1rem">
+        <div style="font-size:0.85rem;background:rgba(255,255,255,0.06);display:inline-block;padding:0.3rem 0.6rem;border-radius:999px">Série Signature • 2025</div>
+
+        <div class="hero-product">
+          <div class="hero-robot" aria-hidden="false">
+            <!-- product image: main photorealistic (local path included) -->
+            <img class="hero-robot-img" src="/mnt/data/A_photograph_captures_an_Aquaclean_Pro_Essential_r.png" alt="Ekoa Pool Essential en action" />
+          </div>
+
+          <div class="hero-product-info" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="hero-price">1 149,00 € <span style="font-size:0.75rem;font-weight:500;color:#e0fbfc;display:block">TTC – Eco-participation incluse</span></div>
+              <p class="hero-highlight" style="opacity:0.92">
+                Jusqu’à 180 m² de surface, câble 18 m, filtration fine 15 microns, 3 modes de nettoyage (fond, parois, ligne d’eau).
+              </p>
+            </div>
+            <div>
+              <div class="hero-badges">
+                <div class="hero-badge-item">Garantie 3 ans</div>
+                <div class="hero-badge-item">Consommation réduite</div>
+                <div class="hero-badge-item">Compatible piscines enterrées & hors-sol</div>
+              </div>
+              <p class="hero-guarantee" style="margin-top:0.6rem;font-size:0.85rem;color:rgba(224,251,252,0.95)">Expédié depuis la France • Service client en français</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Avantages -->
+  <section id="avantages" style="margin-top:2.4rem">
+    <h2>Pourquoi choisir Ekoa Pool ?</h2>
+    <p class="section-intro" style="color:var(--muted);margin-bottom:1.1rem">
+      Conçu pour particuliers et professionnels, Ekoa Pool répond aux exigences de performance, sécurité et durabilité.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Nettoyage intelligent</h3>
+        <p>Cartographie automatique, trajectoires optimisées et détection d’obstacles pour un nettoyage homogène.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💧</div>
+        <h3>Économies d’eau & produit</h3>
+        <p>Moins de contre-lavages, meilleure circulation — moins de produits chimiques utilisés.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>Conforme aux normes</h3>
+        <p>Appareil conforme CE, documentation en français, support et garanties claires.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boutique -->
+  <section id="boutique" style="margin-top:2rem">
+    <h2>Nos modèles</h2>
+    <p class="section-intro">Tous les prix sont TTC. Frais de livraison affichés avant paiement.</p>
+
+    <div class="products">
+      <!-- Produit 1 -->
+      <article class="product-card" data-product-id="1" data-product-name="Ekoa Pool Essential" data-product-price="899">
+        <div class="product-media">
+          <div class="product-tag">Best-seller</div>
+          <!-- image: photorealistic product action -->
+          <img src="/mnt/data/A_photograph_captures_an_Aquaclean_Pro_Essential_r.png" alt="Ekoa Pool Essential - Photo en action" />
+        </div>
+        <div class="product-body">
+          <div class="product-title">Ekoa Pool Essential</div>
+          <p class="product-desc">Idéal pour piscines jusqu’à 80 m². Nettoyage du fond, cycle de 2h, filtration 100 microns. Simple, fiable et économique.</p>
+          <div class="product-meta">
+            <div class="product-price">899,00 €<span style="display:block;font-size:0.75rem;color:var(--muted);font-weight:400">TTC • Livraison offerte</span></div>
+            <div class="product-detail">Garantie 2 ans</div>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn-small btn-secondary" type="button" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Détails & commande</button>
+          <button class="btn-small btn-primary" type="button" onclick="addToCart(1)">Ajouter au panier</button>
+        </div>
+      </article>
+
+      <!-- Produit 2 -->
+      <article class="product-card" data-product-id="2" data-product-name="Ekoa Pool Smart" data-product-price="1149">
+        <div class="product-media">
+          <div class="product-tag">Recommandé</div>
+          <!-- placeholder lifestyle image -->
+          <img src="/mnt/data/A_traditional_oil_painting_in_the_style_of_Renaiss.png" alt="Ekoa Pool Smart - visuel d'ambiance" />
+        </div>
+        <div class="product-body">
+          <div class="product-title">Ekoa Pool Smart</div>
+          <p class="product-desc">Jusqu’à 180 m², fond + parois + ligne d’eau, 3 programmes, démarrage différé. Le meilleur compromis.</p>
+          <div class="product-meta">
+            <div class="product-price">1 149,00 €<span style="display:block;font-size:0.75rem;color:var(--muted);font-weight:400">TTC • Eco-participation incluse</span></div>
+            <div class="product-detail">Garantie 3 ans</div>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn-small btn-secondary" type="button" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Détails & commande</button>
+          <button class="btn-small btn-primary" type="button" onclick="addToCart(2)">Ajouter au panier</button>
+        </div>
+      </article>
+
+      <!-- Produit 3 -->
+      <article class="product-card" data-product-id="3" data-product-name="Ekoa Pool Max Wi-Fi" data-product-price="1599">
+        <div class="product-media">
+          <div class="product-tag">Nouveau</div>
+          <img src="/mnt/data/A_traditional_oil_painting_in_the_style_of_Renaiss.png" alt="Ekoa Pool Max Wi-Fi - visuel" />
+        </div>
+        <div class="product-body">
+          <div class="product-title">Ekoa Pool Max Wi-Fi</div>
+          <p class="product-desc">Pilotage via smartphone, historique, optimisation énergétique — pour les utilisateurs exigeants.</p>
+          <div class="product-meta">
+            <div class="product-price">1 599,00 €<span style="display:block;font-size:0.75rem;color:var(--muted);font-weight:400">TTC • Livraison premium 48h</span></div>
+            <div class="product-detail">Garantie 3 ans + extension possible</div>
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn-small btn-secondary" type="button" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Détails & commande</button>
+          <button class="btn-small btn-primary" type="button" onclick="addToCart(3)">Ajouter au panier</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Avis clients -->
+  <section id="avis" style="margin-top:1.8rem">
+    <h2>Ils ont choisi Ekoa Pool</h2>
+    <p class="section-intro">Avis collectés auprès de clients vérifiés après achat.</p>
+    <div class="reviews">
+      <div>
+        <div class="review-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem">
+            <div>
+              <div style="font-weight:700">Sabrina L.</div>
+              <div style="color:var(--muted);font-size:0.85rem">Piscine 8 × 4 m – Modèle Smart</div>
+            </div>
+            <div style="color:#facc15;font-size:1rem">★★★★★</div>
+          </div>
+          <p>Installation ultra simple. En 2h, ma piscine était comme neuve. Je l’utilise 2 à 3 fois par semaine.</p>
+        </div>
+
+        <div class="review-card" style="margin-top:0.8rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem">
+            <div>
+              <div style="font-weight:700">Marc D.</div>
+              <div style="color:var(--muted);font-size:0.85rem">Piscine coque – Modèle Essential</div>
+            </div>
+            <div style="color:#facc15;font-size:1rem">★★★★☆</div>
+          </div>
+          <p>Bon rapport qualité/prix, service client très réactif. Je recommande.</p>
+        </div>
+      </div>
+
+      <div class="note-global">
+        <div style="font-weight:700">Note moyenne</div>
+        <div style="font-size:2rem;font-weight:800">4,8<span style="font-size:0.85rem;font-weight:600">/5</span></div>
+        <div style="color:#facc15">★★★★★</div>
+        <p style="margin-top:0.6rem;color:var(--muted)">&gt; 200 clients accompagnés en France et en Belgique. Les avis peuvent être vérifiés sur demande.</p>
+        <p style="font-size:0.76rem;color:var(--muted)">Les conditions d’affichage des avis figurent dans nos <a href="#cgv">CGV</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commande -->
+  <section id="commande" style="margin-top:1.8rem">
+    <h2>Commander votre robot laveur</h2>
+    <p class="section-intro">Remplissez le formulaire ci-dessous pour recevoir un récapitulatif de commande.</p>
+
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;margin-top:1rem">
+      <div class="form-card" style="background:white;border-radius:14px;padding:1.2rem;box-shadow:0 10px 26px rgba(15,23,42,0.08)">
+        <form id="orderForm" onsubmit="handleOrder(event)">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem">
+            <div class="form-group">
+              <label for="lastname">Nom *</label>
+              <input type="text" id="lastname" name="lastname" required />
+            </div>
+            <div class="form-group">
+              <label for="firstname">Prénom *</label>
+              <input type="text" id="firstname" name="firstname" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone *</label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Adresse de livraison complète *</label>
+            <textarea id="address" name="address" required placeholder="Numéro, rue, code postal, ville, pays"></textarea>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0.9rem">
+            <div class="form-group">
+              <label for="product">Modèle souhaité *</label>
+              <select id="product" name="product" required>
+                <option value="">Sélectionner un modèle</option>
+                <option value="Ekoa Pool Essential">Ekoa Pool Essential – 899,00 € TTC</option>
+                <option value="Ekoa Pool Smart">Ekoa Pool Smart – 1 149,00 € TTC</option>
+                <option value="Ekoa Pool Max Wi-Fi">Ekoa Pool Max Wi-Fi – 1 599,00 € TTC</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantité *</label>
+              <input type="number" id="quantity" name="quantity" min="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Précisions (type de piscine, dimensions…)</label>
+            <textarea id="message" name="message" placeholder="Facultatif"></textarea>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.9rem;margin-top:0.5rem">
+            <input type="checkbox" id="cgv" name="cgv" required />
+            <label for="cgv">J’ai lu et j’accepte les <a href="#cgv">Conditions Générales</a></label>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.9rem;margin-top:0.5rem">
+            <input type="checkbox" id="rgpd" name="rgpd" required />
+            <label for="rgpd">Je consens à l’utilisation de mes données pour le traitement de ma commande.</label>
+          </div>
+
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:0.6rem">* Champs obligatoires.</p>
+
+          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Demander un récapitulatif de commande</button>
+        </form>
+
+        <div class="secure-block" style="margin-top:0.9rem;background:rgba(148,163,184,0.06);border-radius:12px;padding:0.7rem">
+          <strong>Paiement sécurisé</strong>
+          <p style="color:var(--muted)">Vous pourrez choisir votre moyen de paiement (carte bancaire, virement) après réception du récapitulatif.</p>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem">
+            <div class="secure-pill">CB</div>
+            <div class="secure-pill">Visa</div>
+            <div class="secure-pill">Mastercard</div>
+            <div class="secure-pill">3D Secure</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary-card" style="background:white;border-radius:14px;padding:1.1rem;box-shadow:0 10px 26px rgba(15,23,42,0.08)">
+        <h3 style="margin-bottom:0.5rem">Récapitulatif transparent</h3>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem"><span>Prix TTC indiqué</span><span>Oui</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem"><span>Frais de livraison</span><span>Offerts ou précisés avant paiement</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem"><span>Garantie légale</span><span>2 ans min.</span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.4rem;padding-top:0.4rem;border-top:1px dashed rgba(148,163,184,0.7);font-weight:600"><span>Droit de rétractation</span><span>14 jours</span></div>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:0.6rem">Avant paiement, vous aurez un récapitulatif clair reprenant le détail du produit et les frais.</p>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<!-- PANIER -->
+<div class="cart-panel" id="cartPanel" style="position:fixed;right:1rem;bottom:1rem;width:min(350px,90vw);background:white;border-radius:18px;box-shadow:0 18px 40px rgba(15,23,42,0.32);padding:0.9rem 1rem;font-size:0.85rem;display:none;z-index:60">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+    <strong>Votre panier</strong>
+    <button class="btn-small btn-secondary" type="button" onclick="toggleCart(false)">Fermer</button>
+  </div>
+  <div class="cart-items" id="cartItems" style="max-height:180px;overflow-y:auto;margin-bottom:0.35rem"></div>
+  <div style="display:flex;justify-content:space-between;font-weight:600;margin:0.4rem 0"><span>Total estimatif</span><span id="cartTotal">0,00 € TTC</span></div>
+  <p style="font-size:0.82rem;color:var(--muted)">Le montant définitif sera récapitulé avant paiement.</p>
+  <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.6rem">
+    <button class="btn-small btn-primary" onclick="document.getElementById('commande').scrollIntoView({behavior:'smooth'})">Finaliser la commande</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-title">Ekoa Pool</div>
+      <p>Robots laveurs de piscine performants et simples d’utilisation. Une équipe basée en France pour vous accompagner.</p>
+      <div class="founders">Fondatrices : Sarah • Andrea • Caroline • Camille</div>
+    </div>
+    <div>
+      <div class="footer-title">Informations</div>
+      <ul style="list-style:none;padding-left:0">
+        <li><a href="#avantages">Caractéristiques produits</a></li>
+        <li><a href="#avis">Avis clients</a></li>
+        <li><a href="#commande">Commander</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Légal</div>
+      <ul style="list-style:none;padding-left:0">
+        <li><a href="#cgv">Conditions Générales de Vente</a></li>
+        <li><a href="#confidentialite">Politique de confidentialité</a></li>
+        <li>Mentions légales (à compléter)</li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Service client</div>
+      <ul style="list-style:none;padding-left:0">
+        <li>Support e-mail : contact@votre-domaine.fr</li>
+        <li>Du lundi au vendredi – 9h à 18h</li>
+        <li>Réponse sous 24h ouvrées</li>
+      </ul>
+      <div style="margin-top:0.8rem"><a href="ecm.html">À propos (ECM School de Belfort)</a></div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Ekoa Pool – Tous droits réservés.</span>
+    <span>Site vitrine d’exemple – À adapter à votre activité réelle.</span>
+  </div>
+</footer>
+
+<script>
+/* Produits (noms mis à jour) */
+const products = {
+  1:{name:"Ekoa Pool Essential", price:899},
+  2:{name:"Ekoa Pool Smart", price:1149},
+  3:{name:"Ekoa Pool Max Wi-Fi", price:1599}
+};
+let cart = {};
+
+/* Panier */
+function addToCart(id){
+  if(!products[id]) return;
+  cart[id] = (cart[id]||0) + 1;
+  updateCartUI();
+  toggleCart(true);
+}
+function updateCartUI(){
+  const cartCountEl = document.getElementById("cartCount");
+  const cartItemsEl = document.getElementById("cartItems");
+  const cartTotalEl = document.getElementById("cartTotal");
+  let totalItems = 0, totalPrice = 0;
+  cartItemsEl.innerHTML = "";
+  for(const id in cart){
+    const qty = cart[id];
+    const product = products[id];
+    totalItems += qty;
+    totalPrice += product.price * qty;
+    const itemDiv = document.createElement("div");
+    itemDiv.className = "cart-item";
+    itemDiv.style.display="flex"; itemDiv.style.justifyContent="space-between"; itemDiv.style.padding="0.25rem 0"; itemDiv.style.borderBottom="1px dashed rgba(148,163,184,0.5)";
+    itemDiv.innerHTML = `<span>${product.name} × ${qty}</span><span>${(product.price * qty).toFixed(2).replace('.',',')} €</span>`;
+    cartItemsEl.appendChild(itemDiv);
+  }
+  cartCountEl.textContent = totalItems;
+  cartTotalEl.textContent = totalPrice.toFixed(2).replace('.',',') + " € TTC";
+}
+function toggleCart(show){
+  const panel = document.getElementById("cartPanel");
+  if(show === undefined){
+    panel.style.display = panel.style.display === "block" ? "none" : "block";
+  } else {
+    panel.style.display = show ? "block" : "none";
+  }
+}
+document.getElementById("cartButton").addEventListener("click", ()=> toggleCart());
+
+/* Scrolling helper */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* Form handler (stub) */
+function handleOrder(event){
+  event.preventDefault();
+  alert("Votre demande de récapitulatif de commande a été prise en compte.\nDans un vrai site, cette action enverrait les informations au serveur et vous recevrez un e-mail.");
+  event.target.reset();
+}
+</script>
+</body>
+</html>
